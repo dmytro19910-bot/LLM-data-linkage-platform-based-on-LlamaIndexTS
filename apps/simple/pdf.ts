@@ -1,5 +1,5 @@
 import fs from "fs/promises";
-import { Document, PDFReader, VectorStoreIndex } from "llamaindex";
+import { PDFReader, VectorStoreIndex } from "llamaindex";
 
 async function main() {
   // Load PDF
