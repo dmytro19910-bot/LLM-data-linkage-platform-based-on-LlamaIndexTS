@@ -1,13 +1,13 @@
 "use client";
 
-import ChatAvatar from "@/app/components/ui/chat-avatar";
-import { Message } from "ai/react";
+import ChatAvatar from "./chat-avatar";
+import { Message } from "./chat-messages";
 
-export default function ChatItem(chatMessage: Message) {
+export default function ChatItem(message: Message) {
   return (
     <div className="flex items-start gap-4 pt-5">
-      <ChatAvatar {...chatMessage} />
-      <p className="break-words">{chatMessage.content}</p>
+      <ChatAvatar {...message} />
+      <p className="break-words">{message.content}</p>
     </div>
   );
 }
