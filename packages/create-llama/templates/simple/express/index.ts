@@ -1,5 +1,5 @@
 import express, { Express, Request, Response } from "express";
-import llmRouter from "./src/routes/llm.route";
+import chatRouter from "./src/routes/chat.route";
 
 const app: Express = express();
 const port = 3000;
@@ -10,7 +10,7 @@ app.get("/", (req: Request, res: Response) => {
   res.send("LlamaIndex Express Server");
 });
 
-app.use("/api/llm", llmRouter);
+app.use("/api/chat", chatRouter);
 
 app.listen(port, () => {
   console.log(`⚡️[server]: Server is running at http://localhost:${port}`);
