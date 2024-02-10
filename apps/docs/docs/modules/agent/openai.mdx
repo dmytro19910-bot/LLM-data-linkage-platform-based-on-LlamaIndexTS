@@ -82,7 +82,7 @@ const divideFunctionTool = new FunctionTool(divideNumbers, {
 Now we can create an OpenAIAgent with the function tools.
 
 ```ts
-const worker = new OpenAIAgent({
+const agent = new OpenAIAgent({
   tools: [sumFunctionTool, divideFunctionTool],
   verbose: true,
 });
@@ -93,7 +93,7 @@ const worker = new OpenAIAgent({
 Now we can chat with the agent.
 
 ```ts
-const response = await worker.chat({
+const response = await agent.chat({
   message: "How much is 5 + 5? then divide by 2",
 });
 
