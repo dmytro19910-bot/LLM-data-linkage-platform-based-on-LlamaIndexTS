@@ -1,32 +1,18 @@
-import fs from "node:fs/promises";
-
 import { stdin as input, stdout as output } from "node:process";
-
 import readline from "node:readline/promises";
 
-import { Document, LlamaCloudIndex } from "llamaindex";
+import { LlamaCloudIndex } from "llamaindex";
 
 async function main() {
-  const path = "node_modules/llamaindex/examples/abramov.txt";
-
-  const essay = await fs.readFile(path, "utf-8");
-
-  // Create Document object with essay
-  const document = new Document({ text: essay, id_: "file_abramov.txt" });
-
-  const index = await LlamaCloudIndex.fromDocuments({
-    documents: [document],
+  const index = new LlamaCloudIndex({
     name: "test",
     projectName: "default",
-    apiKey: process.env.LLAMA_CLOUD_API_KEY,
     baseUrl: process.env.LLAMA_CLOUD_BASE_URL,
-    verbose: true,
+    apiKey: process.env.LLAMA_CLOUD_API_KEY,
   });
-
   const queryEngine = index.asQueryEngine({
     denseSimilarityTopK: 5,
   });
-
   const rl = readline.createInterface({ input, output });
 
   while (true) {
