@@ -1,5 +1,5 @@
 import { OpenAIAgent } from "llamaindex";
-import { WikipediaTool } from "../../src/WikipediaTool.js";
+import { WikipediaTool } from "../../dist/WikipediaTool.js";
 
 const wikiTool = new WikipediaTool();
 void wikiTool.call({ query: "Ho Chi Minh City" }).then(console.log);
