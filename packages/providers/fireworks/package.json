@@ -30,7 +30,12 @@
     "dev": "bunchee --watch"
   },
   "dependencies": {
-    "@llamaindex/env": "workspace:*",
     "@llamaindex/openai": "workspace:*"
+  },
+  "devDependencies": {
+    "@llamaindex/env": "workspace:*"
+  },
+  "peerDependencies": {
+    "@llamaindex/env": "workspace:*"
   }
 }
